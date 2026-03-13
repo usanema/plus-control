@@ -4,7 +4,7 @@ import PhysicalButton from './PhysicalButton.tsx';
 
 <section class="hero">
 	<div class="content">
-		<h1 class="title animate-focus">Algorytm Codzienności</h1>
+		<h1 class="title animate-focus">Algorytm <span class="accent-gradient">Codzienności</span></h1>
 		<p class="subtitle animate-focus" style="animation-delay: 0.3s;">
 			Zarządzaj domem z każdego miejsca<br />
 			<span class="highlight">prosto, tanio, intuicyjnie.</span>
@@ -55,7 +55,7 @@ import PhysicalButton from './PhysicalButton.tsx';
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem; /* Tighter gap */
+		gap: 1.5rem;
 		z-index: 1;
 	}
 
@@ -64,10 +64,40 @@ import PhysicalButton from './PhysicalButton.tsx';
 		font-size: 6rem;
 		line-height: 1.1;
 		font-weight: 800;
-		color: var(--accent-blue); /* Entire title in accent color */
+		color: var(--text-main);
 		margin-bottom: 0;
-		letter-spacing: -3px;
+		letter-spacing: 0;
 		white-space: nowrap;
+	}
+
+	.accent-gradient {
+		color: var(--accent-blue);
+		background: linear-gradient(
+			90deg, 
+			#7B88FF 0%, 
+			#A855F7 25%, 
+			#22D3EE 50%, 
+			#F472B6 75%, 
+			#7B88FF 100%
+		);
+		background-size: 400% auto;
+		-webkit-background-clip: text;
+		background-clip: text;
+		transition: color 0.5s ease, filter 0.5s ease;
+		display: inline-block;
+		cursor: default;
+	}
+
+	.accent-gradient:hover {
+		color: transparent;
+		animation: gradientFlow 12s linear infinite;
+		filter: drop-shadow(0 0 20px rgba(123, 136, 255, 0.25));
+	}
+
+	@keyframes gradientFlow {
+		0% { background-position: 0% 50%; }
+		50% { background-position: 100% 50%; }
+		100% { background-position: 0% 50%; }
 	}
 
 	.subtitle {
@@ -105,7 +135,7 @@ import PhysicalButton from './PhysicalButton.tsx';
 	@media (max-width: 768px) {
 		.title {
 			font-size: 3rem;
-			letter-spacing: -1px;
+			letter-spacing: 0;
 		}
 		.subtitle {
 			font-size: 1.1rem;
