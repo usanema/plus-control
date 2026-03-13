@@ -1,0 +1,61 @@
+---
+interface Props {
+	class?: string;
+	showText?: boolean;
+}
+
+const { class: className = "", showText = true } = Astro.props;
+---
+
+<a href="/" class={`logo-container ${className}`}>
+	<div class="logo-img-wrapper">
+		<img src="/images/image.png" alt="Plus Control Logo" class="logo-img" />
+	</div>
+	
+	{showText && (
+		<span class="logo-text">
+			Plus<span class="logo-accent">Control</span>
+		</span>
+	)}
+</a>
+
+<style>
+	.logo-container {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem; /* 3 * 0.25rem = gap-3 */
+		text-decoration: none;
+		position: relative;
+	}
+
+	.logo-img-wrapper {
+		position: relative;
+		height: 2.5rem; /* 10 * 0.25rem = h-10 */
+		width: auto;
+		flex-shrink: 0;
+		transition: transform 0.3s ease;
+	}
+
+	.logo-container:hover .logo-img-wrapper {
+		transform: scale(1.05);
+	}
+
+	.logo-img {
+		height: 100%;
+		width: auto;
+		display: block;
+		object-fit: contain;
+	}
+
+	.logo-text {
+		font-weight: 700;
+		font-size: 1.25rem; /* text-xl */
+		letter-spacing: -0.025em; /* tracking-tight */
+		color: #2b1f47;
+		font-family: var(--font-header);
+	}
+
+	.logo-accent {
+		color: #7b5aff;
+	}
+</style>

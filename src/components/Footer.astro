@@ -1,5 +1,5 @@
 ---
-// Footer.astro
+import Logo from './Logo.astro';
 ---
 <footer class="site-footer">
 	<div class="footer-glow"></div>
@@ -8,7 +8,7 @@
 		<!-- Sekcja Górna: CTA / Newsletter -->
 		<div class="footer-top">
 			<div class="footer-cta">
-				<h2 class="brand">PLUS CONTROL</h2>
+				<Logo showText={false} class="footer-logo" />
 				<p class="cta-desc">Twój inteligentny dom na wyciągnięcie ręki. Poznaj inżynieryjną precyzję i niezawodność codziennej wygody.</p>
 			</div>
 			<div class="footer-contact">
@@ -114,6 +114,12 @@
 
 	.footer-cta {
 		max-width: 500px;
+	}
+
+	.footer-logo {
+		margin-bottom: 1.5rem; /* mb-6 */
+		transform: scale(1.25);
+		transform-origin: left;
 	}
 
 	.footer-cta .brand {

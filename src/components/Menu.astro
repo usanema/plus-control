@@ -1,16 +1,19 @@
 ---
+import Logo from './Logo.astro';
+
 const menuItems = [
 	{ label: 'rozwiazania', href: '/rozwiazania' },
 	{ label: 'produkty', href: '/produkty' },
-	{ label: 'case studies', href: '/case-studies' },
 	{ label: 'baza wiedzy', href: '/baza-wiedzy' },
 	{ label: 'o nas', href: '/o-nas' },
 	{ label: 'kontakt', href: '/kontakt' },
+	{ label: 'smart planner', href: '/smart-planner', isSpecial: true },
 ];
 ---
 
 <!-- 1. Menu Główne - na samej górze (Static) -->
 <div class="canvas-frame top-menu-wrapper" id="topMenu">
+	<Logo />
 	<nav class="horizontal-menu">
 		<ul>
 			{
@@ -87,7 +90,7 @@ const menuItems = [
 					// Standardowe linki
 					return (
 						<li class="menu-item" style={`animation-delay: ${0.5 + index * 0.1}s`}>
-							<a href={item.href} class="physical-nav-btn">
+							<a href={item.href} class={`physical-nav-btn ${item.isSpecial ? 'special-btn' : ''}`}>
 								<span class="btn-inner">{item.label}</span>
 							</a>
 						</li>
@@ -132,10 +135,15 @@ const menuItems = [
 <style>
 	/* --- TOP MENU --- */
 	.top-menu-wrapper {
-		padding: 1.5rem 3rem;
+		position: relative;
+		display: flex;
+		flex-direction: row; /* Ensure logo and nav are side-by-side */
+		justify-content: space-between;
+		align-items: center;
+		padding: 1rem 3rem;
 		min-height: auto;
-		z-index: 9999;
-		overflow: visible; /* Override canvas-frame overflow:hidden to allow dropdown to show over other sections */
+		z-index: 99999;
+		overflow: visible;
 		transition: opacity 0.4s ease, transform 0.4s ease;
 	}
 
@@ -146,9 +154,9 @@ const menuItems = [
 	}
 
 	.horizontal-menu {
-		width: 100%;
 		display: flex;
 		justify-content: center;
+		flex-grow: 1; /* Allow menu to take remaining space and center itself if needed */
 	}
 
 	.horizontal-menu ul {
@@ -210,6 +218,19 @@ const menuItems = [
 	.physical-nav-btn:active .btn-inner {
 		transform: translateY(-2px);
 		transition: transform 34ms;
+	}
+
+	.special-btn .btn-inner {
+		background: #efecff; /* Jasny fiolet */
+		color: #7b5aff;
+		border-color: rgba(123, 136, 255, 0.3);
+		font-weight: 700;
+	}
+
+	.special-btn:hover .btn-inner {
+		background: #7b5aff;
+		color: #ffffff;
+		border-color: #7b5aff;
 	}
 
 	/* --- MEGA MENU --- */
