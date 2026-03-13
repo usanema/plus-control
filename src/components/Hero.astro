@@ -1,15 +1,31 @@
 ---
 import PhysicalButton from './PhysicalButton.tsx';
+
+const word = "Algorytm";
+const letters = word.split("");
+// Correct: A(0) l(1) g(2) o(3) r(4) y(5) t(6) m(7)
+// Shuffled indices for initial visual displacement
+const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 ---
 
 <section class="hero">
 	<div class="content">
-		<h1 class="title animate-focus">Algorytm <span class="accent-gradient">Codzienności</span></h1>
-		<p class="subtitle animate-focus" style="animation-delay: 0.3s;">
+		<h1 class="title">
+			<span class="sorting-container">
+				{letters.map((char, i) => (
+					<span class="char" style={`--index: ${i}; --init: ${shuffle[i]};`}>
+						{char}
+					</span>
+				))}
+				<div class="sorting-line"></div>
+			</span>
+			<span class="accent-gradient">Codzienności</span>
+		</h1>
+		<p class="subtitle animate-focus" style="animation-delay: 1.5s;">
 			Zarządzaj domem z każdego miejsca<br />
 			<span class="highlight">prosto, tanio, intuicyjnie.</span>
 		</p>
-		<div class="cta-group animate-focus" style="animation-delay: 0.6s;">
+		<div class="cta-group animate-focus" style="animation-delay: 1.8s;">
 			<PhysicalButton client:load variant="accent">
 				Zacznij Budować
 			</PhysicalButton>
@@ -55,7 +71,7 @@ import PhysicalButton from './PhysicalButton.tsx';
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem;
+		gap: 1.2rem;
 		z-index: 1;
 	}
 
@@ -66,10 +82,60 @@ import PhysicalButton from './PhysicalButton.tsx';
 		font-weight: 800;
 		color: var(--text-main);
 		margin-bottom: 0;
-		letter-spacing: 0;
 		white-space: nowrap;
+		display: flex;
+		gap: 1rem; /* Standard gap between words */
+		align-items: center;
 	}
 
+	/* --- Simplified Algorithmic Entrance --- */
+	.sorting-container {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.char {
+		display: inline-block;
+		position: relative;
+		/* Natural spacing - no fixed width */
+		transform: translateX(calc((var(--init) - var(--index)) * 15px));
+		opacity: 0;
+		filter: blur(8px);
+		animation: charSort 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation-delay: calc(0.3s + (var(--index) * 0.08s));
+	}
+
+	@keyframes charSort {
+		to {
+			transform: translateX(0);
+			opacity: 1;
+			filter: blur(0);
+		}
+	}
+
+	.sorting-line {
+		position: absolute;
+		top: -5%;
+		left: 0;
+		width: 2px;
+		height: 110%;
+		background: var(--accent-blue);
+		box-shadow: 0 0 15px var(--accent-blue);
+		opacity: 0;
+		pointer-events: none;
+		z-index: 10;
+		animation: scanSortEffect 1.2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+		animation-delay: 0.3s;
+	}
+
+	@keyframes scanSortEffect {
+		0% { left: 0; opacity: 0; }
+		20% { opacity: 1; }
+		80% { opacity: 1; }
+		100% { left: 100%; opacity: 0; }
+	}
+
+	/* --- Codzienności Gradient --- */
 	.accent-gradient {
 		color: var(--accent-blue);
 		background: linear-gradient(
@@ -83,21 +149,22 @@ import PhysicalButton from './PhysicalButton.tsx';
 		background-size: 400% auto;
 		-webkit-background-clip: text;
 		background-clip: text;
-		transition: color 0.5s ease, filter 0.5s ease;
 		display: inline-block;
 		cursor: default;
-	}
-
-	.accent-gradient:hover {
-		color: transparent;
-		animation: gradientFlow 12s linear infinite;
-		filter: drop-shadow(0 0 20px rgba(123, 136, 255, 0.25));
+		/* Two animations: focus reveal first, then the permanent flow */
+		animation: 
+			focusEntrance 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards,
+			gradientFlow 12s linear 3s infinite;
+		filter: drop-shadow(0 0 15px rgba(123, 136, 255, 0.15));
+		opacity: 0;
+		filter: blur(20px);
+		transform: scale(0.9) translateY(10px);
 	}
 
 	@keyframes gradientFlow {
-		0% { background-position: 0% 50%; }
-		50% { background-position: 100% 50%; }
-		100% { background-position: 0% 50%; }
+		0% { background-position: 0% 50%; color: transparent; }
+		50% { background-position: 100% 50%; color: transparent; }
+		100% { background-position: 0% 50%; color: transparent; }
 	}
 
 	.subtitle {
@@ -129,13 +196,14 @@ import PhysicalButton from './PhysicalButton.tsx';
 		.title {
 			font-size: 4.5rem;
 			white-space: normal;
+			flex-wrap: wrap;
+			justify-content: center;
 		}
 	}
 
 	@media (max-width: 768px) {
 		.title {
 			font-size: 3rem;
-			letter-spacing: 0;
 		}
 		.subtitle {
 			font-size: 1.1rem;
