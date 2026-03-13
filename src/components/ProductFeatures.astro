@@ -20,89 +20,119 @@ const { features } = Astro.props;
 ---
 
 <div class="product-features-container">
-	{
-		features.map((feature, index) => (
-			<section class={`feature-section ${feature.reverse ? 'reverse-layout' : ''}`}>
+	<div class="features-wrapper">
+		{
+			features.map((feature, index) => {
+				// Kaskadowe układanie: każda kolejna karta zatrzymuje się 4vh niżej, odsłaniając krawędź poprzedniej
+				const topOffset = 10 + (index * 4);
+				// Ostatnia karta potrzebuje wielkiego dolnego marginesu, aby po zaparkowaniu "na stosie" 
+				// dać użytkownikowi czas na przewinięcie i odczytanie, zanim Footer wyrwie ją w górę.
+				const isLast = index === features.length - 1;
+				const marginBottom = isLast ? '60vh' : '20vh';
 				
-				<!-- Kolumna z treścią -->
-				<div class="content-col">
-					{feature.badge && (
-						<div class="feature-badge">
-							<span>{feature.badge}</span>
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
-						</div>
-					)}
+				return (
+					<section 
+						class={`feature-section ${feature.reverse ? 'reverse-layout' : ''}`} 
+						style={`z-index: ${index + 1}; top: ${topOffset}vh; margin-bottom: ${marginBottom};`}
+					>
 					
-					<h3 class="feature-subtitle">{feature.subtitle}</h3>
-					<h2 class="feature-title">{feature.title}</h2>
-					<p class="feature-desc">{feature.description}</p>
-					
-					{feature.listItems && feature.listItems.length > 0 && (
-						<div class="feature-list">
-							{feature.listItems.map((item, i) => (
-								<div class="list-item">
-									<div class="item-icon">
-										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-									</div>
-									<span class="item-text">{item}</span>
-									<span class="item-number">0{i + 1}</span>
-								</div>
-							))}
-						</div>
-					)}
-				</div>
-
-				<!-- Kolumna ze zdjęciem -->
-				<div class="image-col">
-					<div class="image-wrapper reveal-mask">
-						<!-- Jeśli placeholder, rysujemy stylizowany szary blok -->
-						{feature.imageSrc.includes('placeholder') ? (
-							<div class="placeholder-image">
-								<div class="placeholder-graphic">
-									<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-								</div>
+					<!-- Kolumna z treścią -->
+					<div class="content-col">
+						{feature.badge && (
+							<div class="feature-badge">
+								<span>{feature.badge}</span>
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
 							</div>
-						) : (
-							<img src={feature.imageSrc} alt={feature.title} class="feature-image" />
+						)}
+						
+						<h3 class="feature-subtitle">{feature.subtitle}</h3>
+						<h2 class="feature-title">{feature.title}</h2>
+						<p class="feature-desc">{feature.description}</p>
+						
+						{feature.listItems && feature.listItems.length > 0 && (
+							<div class="feature-list">
+								{feature.listItems.map((item, i) => (
+									<div class="list-item">
+										<div class="item-icon">
+											<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+										</div>
+										<span class="item-text">{item}</span>
+										<span class="item-number">0{i + 1}</span>
+									</div>
+								))}
+							</div>
 						)}
 					</div>
-				</div>
 
-			</section>
-		))
-	}
+					<!-- Kolumna ze zdjęciem -->
+					<div class="image-col">
+						<div class="image-wrapper reveal-mask">
+							<!-- Jeśli placeholder, rysujemy stylizowany szary blok dla białego tła -->
+							{feature.imageSrc.includes('placeholder') ? (
+								<div class="placeholder-image">
+									<div class="placeholder-graphic">
+										<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+									</div>
+								</div>
+							) : (
+								<img src={feature.imageSrc} alt={feature.title} class="feature-image" />
+							)}
+						</div>
+					</div>
+
+				</section>
+				);
+			})
+		}
+	</div>
 </div>
 
 <style>
 	.product-features-container {
 		width: 100%;
+		position: relative;
+		/* Zmiana: usunięto background i border-radius z całego kontenera */
+		z-index: 10; /* Musi być niżej niż Header/Menu (100) */
+		padding: 10rem 2rem 10rem; /* Duży 10rem margin-top w formie paddingu by odsunąć od Hero */
+	}
+
+	.features-wrapper {
 		max-width: 1440px;
 		margin: 0 auto;
-		display: flex;
-		flex-direction: column;
-		gap: 6rem; /* Duży odstęp między sekcjami w pionie */
-		padding: 4rem 2rem;
 		position: relative;
-		background-color: var(--bg-page);
+		z-index: 11;
 	}
 
 	.feature-section {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 4rem;
-		align-items: center;
+		gap: 6rem;
+		align-items: center;    /* Wyrównanie wiersza cross-axis */
+		align-content: center;  /* Dodano by centralizowac cała siatkę w ramie flex/grid objętości karty */
 		width: 100%;
+		
+		/* Sticky Stacking Effect - karty najeżdżają na siebie */
+		position: -webkit-sticky;
+		position: sticky;
+		background-color: #ffffff; /* Białe tło rzucone na pojedynczą kartę */
+		height: 80vh; /* Sztywna wysokość dla poprawnego overlapu lepkich kart */
+		overflow: hidden; /* Zawartość nie wylewa się poza obłą kartę */
+		padding: 4rem 4rem; /* Zwiększony wewnętrzny padding dla obłej karty */
+		border-radius: 40px; /* Każda karta jest zaokrąglona */
+		box-shadow: 0 -20px 40px rgba(0,0,0,0.02), 0 20px 40px rgba(0,0,0,0.02); /* Cienie dookoła dają odcięcie przy stackowaniu */
+		border-top: 1px solid rgba(0,0,0,0.04);
+		border-bottom: 1px solid rgba(0,0,0,0.04);
+	}
+	
+	/* Pierwszy wpis stacjonarny - ma cień dolny i górny */
+	.feature-section:first-child {
+		border-top: none;
 	}
 
 	/* Klasa odwracająca układ (Zdjęcie z lewej, tekst z prawej) */
-	.feature-section.reverse-layout {
-		/* W CSS grid najprościej przeorganizować kolejność za pomocą order */
-	}
-
 	.feature-section.reverse-layout .content-col {
 		order: 2;
 	}
-
 	.feature-section.reverse-layout .image-col {
 		order: 1;
 	}
@@ -112,7 +142,7 @@ const { features } = Astro.props;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		max-width: 500px;
+		max-width: 580px;
 		margin: 0 auto;
 	}
 
@@ -120,44 +150,45 @@ const { features } = Astro.props;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		background: rgba(123, 136, 255, 0.1);
-		color: var(--accent-blue);
-		padding: 0.4rem 1rem;
+		background: #efecff; /* Bardzo jasny fiolet */
+		color: #2b1f47; /* Ciemny fiolet */
+		padding: 0.5rem 1.2rem;
 		border-radius: 8px;
 		font-family: var(--font-body);
-		font-weight: 600;
+		font-weight: 700;
 		font-size: 0.85rem;
 		text-transform: uppercase;
-		letter-spacing: 1px;
-		margin-bottom: 1.5rem;
+		letter-spacing: 0.5px;
+		margin-bottom: 2rem;
 	}
 
 	.feature-subtitle {
 		font-family: var(--font-body);
-		font-size: 1.1rem;
-		color: rgba(255,255,255,0.6);
-		margin-bottom: 0.5rem;
-		font-weight: 400;
+		font-size: 1.15rem;
+		color: #6a6a8c;
+		margin-bottom: 0.8rem;
+		font-weight: 500;
 	}
 
 	.feature-title {
 		font-family: var(--font-header);
-		font-size: clamp(2.5rem, 4vw, 3.5rem);
-		color: var(--text-main);
-		line-height: 1.1;
-		margin-bottom: 2rem;
-		letter-spacing: -1px;
+		font-size: clamp(2.5rem, 4vw, 3.8rem);
+		color: #2b1f47; /* Typografia premium na białym tle */
+		line-height: 1.05;
+		margin-bottom: 2.5rem;
+		letter-spacing: -1.5px;
+		font-weight: 700;
 	}
 
 	.feature-desc {
 		font-family: var(--font-body);
-		font-size: 1.1rem;
-		color: rgba(255,255,255,0.7);
+		font-size: 1.25rem;
+		color: #555570;
 		line-height: 1.6;
-		margin-bottom: 2.5rem;
+		margin-bottom: 3rem;
 	}
 
-	/* Stylizowana lista jak we wzorcu Electro */
+	/* Lista */
 	.feature-list {
 		display: flex;
 		flex-direction: column;
@@ -168,26 +199,27 @@ const { features } = Astro.props;
 	.list-item {
 		display: flex;
 		align-items: center;
-		background: var(--bg-main); /* Ciemno-białe / Szklane tło bloku */
-		border: 1px solid rgba(255,255,255,0.05);
+		background: #fbfbfe;
+		border: 1px solid #f0f0f5;
 		border-radius: 12px;
-		padding: 1rem 1.5rem;
-		transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+		padding: 1.2rem 1.5rem;
+		transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 		cursor: default;
 	}
 
 	.list-item:hover {
 		transform: translateX(10px);
-		background: rgba(255,255,255,0.03);
-		border-color: rgba(255,255,255,0.1);
+		background: #ffffff;
+		border-color: #e6e6f0;
+		box-shadow: 0 10px 20px rgba(0,0,0,0.03);
 	}
 
 	.item-icon {
-		width: 32px;
-		height: 32px;
+		width: 36px;
+		height: 36px;
 		border-radius: 8px;
-		background: rgba(123, 136, 255, 0.1);
-		color: var(--accent-blue);
+		background: #efecff;
+		color: #2b1f47;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -197,13 +229,14 @@ const { features } = Astro.props;
 	.item-text {
 		flex: 1;
 		font-family: var(--font-body);
-		font-weight: 500;
-		color: var(--text-main);
+		font-weight: 600;
+		color: #2b1f47;
+		font-size: 1.05rem;
 	}
 
 	.item-number {
 		font-family: var(--font-mono);
-		color: rgba(255,255,255,0.3);
+		color: #9999b3;
 		font-weight: 600;
 	}
 
@@ -218,11 +251,13 @@ const { features } = Astro.props;
 
 	.image-wrapper {
 		width: 100%;
-		height: 600px;
-		border-radius: 24px;
+		height: 100%;
+		max-height: 60vh; /* Dopasuje się elastycznie z limitem */
+		aspect-ratio: 4/5;
+		border-radius: 30px;
 		overflow: hidden;
-		box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-		border: 1px solid rgba(255,255,255,0.03);
+		box-shadow: 0 40px 80px rgba(0,0,0,0.1);
+		border: 1px solid rgba(0,0,0,0.03);
 		position: relative;
 	}
 
@@ -240,7 +275,7 @@ const { features } = Astro.props;
 	.placeholder-image {
 		width: 100%;
 		height: 100%;
-		background: linear-gradient(145deg, var(--bg-main), #111);
+		background: linear-gradient(145deg, #f0f0f5, #e0e0ea);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -250,20 +285,23 @@ const { features } = Astro.props;
 		width: 120px;
 		height: 120px;
 		border-radius: 50%;
-		background: rgba(255,255,255,0.02);
+		background: rgba(0,0,0,0.05);
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+		box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
 	}
 
 	@media (max-width: 1024px) {
 		.feature-section {
 			grid-template-columns: 1fr;
 			gap: 3rem;
+			padding: 4rem 2rem;
+			height: auto;
+			min-height: 80vh;
+			/* Sticky stacking zostaje włączony także tutaj */
 		}
 
-		/* Na małych ekranach obrazek zawsze ląduje na dole (lub górze), resetujemy reverse layout */
 		.feature-section.reverse-layout .content-col {
 			order: 1;
 		}
