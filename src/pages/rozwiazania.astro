@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import ProductHero from '../components/ProductHero.astro';
+
+// Tymczasowe użycie ProductHero dla konsekwencji wizualnej
+---
+
+<Layout title="Rozwiązania | Plus Control Smart Home">
+	<Menu />
+	
+	<ProductHero title="Rozwiązania" imageSrc="/images/placeholder-valve.jpg" />
+	
+	<section class="solutions-section">
+		<div class="content-wrapper">
+			<div class="intro-text">
+				<h2>Inteligentne ekosystemy dla każdego budynku</h2>
+				<p>Odkryj dedykowane pakiety automatyki dostosowane do specyfiki Twojej przestrzeni przestrzeni. Od małych mieszkań po olbrzymie hotele.</p>
+			</div>
+			
+			<div class="bento-grid">
+				<!-- Bento Item 1 -->
+				<div class="bento-card large">
+					<div class="card-content">
+						<h3>Domy i Wile</h3>
+						<p>Pełna automatyzacja ogrzewania, rolet, bram i oświetlenia ogródka.</p>
+					</div>
+					<img src="/images/placeholder-1.jpg" alt="Domy" class="bento-bg" />
+				</div>
+				
+				<!-- Bento Item 2 -->
+				<div class="bento-card">
+					<div class="card-content">
+						<h3>Mieszkania</h3>
+						<p>Bezinwazyjny montaż w puszkach. Precyzyjne sterowanie kosztami.</p>
+					</div>
+					<img src="/images/placeholder-2.jpg" alt="Mieszkania" class="bento-bg" />
+				</div>
+				
+				<!-- Bento Item 3 -->
+				<div class="bento-card">
+					<div class="card-content">
+						<h3>Hotele i Pensjonaty</h3>
+						<p>Zarządzaj setkami pokoi z recepcji. Odcięcie prądu po wyjściu gościa.</p>
+					</div>
+					<img src="/images/placeholder-valve.jpg" alt="Hotele" class="bento-bg" />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Footer />
+</Layout>
+
+<style>
+	.solutions-section {
+		padding: 10rem 2rem;
+		background-color: #fbfbfe;
+		position: relative;
+		z-index: 10;
+	}
+
+	.content-wrapper {
+		max-width: 1440px;
+		margin: 0 auto;
+	}
+
+	.intro-text {
+		max-width: 800px;
+		margin: 0 auto 6rem;
+		text-align: center;
+	}
+
+	.intro-text h2 {
+		font-family: var(--font-header);
+		font-size: clamp(2.5rem, 4vw, 3.5rem);
+		color: #2b1f47;
+		margin-bottom: 1.5rem;
+		letter-spacing: -1px;
+	}
+
+	.intro-text p {
+		font-family: var(--font-body);
+		font-size: 1.25rem;
+		color: #555570;
+		line-height: 1.6;
+	}
+
+	.bento-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-rows: 400px;
+		gap: 2rem;
+	}
+
+	.bento-card {
+		position: relative;
+		border-radius: 30px;
+		overflow: hidden;
+		display: flex;
+		align-items: flex-end;
+		padding: 3rem;
+		text-decoration: none;
+		background: #000; /* Fallback for image */
+		box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+	}
+
+	.bento-card.large {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
+	.bento-bg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0.6;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+		z-index: 1;
+	}
+
+	.bento-card:hover .bento-bg {
+		transform: scale(1.05);
+		opacity: 0.7;
+	}
+
+	.card-content {
+		position: relative;
+		z-index: 2;
+		color: #ffffff;
+	}
+
+	.card-content h3 {
+		font-family: var(--font-header);
+		font-size: 2.5rem;
+		margin-bottom: 0.8rem;
+		letter-spacing: -0.5px;
+	}
+
+	.card-content p {
+		font-family: var(--font-body);
+		font-size: 1.15rem;
+		opacity: 0.9;
+		max-width: 80%;
+	}
+
+	@media (max-width: 1024px) {
+		.bento-grid {
+			grid-template-columns: 1fr;
+			grid-auto-rows: 350px;
+		}
+		.bento-card.large {
+			grid-column: span 1;
+			grid-row: span 1;
+		}
+	}
+</style>

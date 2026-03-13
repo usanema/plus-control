@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Kontakt | Plus Control Smart Home">
+	<Menu />
+	
+	<!-- Własna uproszczona sekcja Hero & Formularz połączone -->
+	<section class="contact-section pt-32 pb-24 px-8 min-h-screen relative z-10 bg-white">
+		<div class="content-wrapper max-w-[1440px] mx-auto mt-20">
+			
+			<div class="contact-grid grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+				
+				<!-- Lewa Kolumna: Dane Startowe -->
+				<div class="contact-info flex flex-col justify-center">
+					<span class="uppercase tracking-widest text-[#7b5aff] font-bold text-sm mb-4 block">Napisz do nas</span>
+					<h1 class="text-5xl lg:text-7xl font-bold text-[#2b1f47] mb-8 tracking-tight leading-tight" style="font-family: var(--font-header);">
+						Rozpocznijmy<br/>współpracę
+					</h1>
+					<p class="text-xl text-[#6a6a8c] mb-12 max-w-md leading-relaxed">
+						Chcesz zapytać o ofertę B2B, albo instalację w Twoim domu? Jesteśmy do dyspozycji i chętnie pomożemy wymiarować system.
+					</p>
+					
+					<div class="contact-details space-y-8">
+						<div class="detail-item flex items-start gap-4">
+							<div class="icon-box w-12 h-12 rounded-xl bg-[#fbfbfe] border border-gray-100 flex items-center justify-center text-[#2b1f47] shrink-0">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+							</div>
+							<div>
+								<h4 class="font-bold text-[#2b1f47] text-lg mb-1">Email</h4>
+								<a href="mailto:kontakt@pluscontrol.pl" class="text-[#6a6a8c] hover:text-[#7b5aff] transition-colors">kontakt@pluscontrol.pl</a>
+							</div>
+						</div>
+						
+						<div class="detail-item flex items-start gap-4">
+							<div class="icon-box w-12 h-12 rounded-xl bg-[#fbfbfe] border border-gray-100 flex items-center justify-center text-[#2b1f47] shrink-0">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							</div>
+							<div>
+								<h4 class="font-bold text-[#2b1f47] text-lg mb-1">Telefon</h4>
+								<p class="text-[#6a6a8c]">+48 500 000 000</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Prawa Kolumna: Ultra Prosty Formularz -->
+				<div class="contact-form-wrapper bg-[#fbfbfe] p-10 lg:p-14 rounded-[40px] border border-gray-100 shadow-[0_40px_80px_rgba(0,0,0,0.03)]">
+					<form class="space-y-6">
+						
+						<div class="form-group">
+							<label for="name" class="block text-sm font-semibold text-[#2b1f47] mb-2 uppercase tracking-wide">Imię i nazwisko / Firma</label>
+							<input type="text" id="name" class="w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#7b5aff] focus:ring-4 focus:ring-[#7b5aff]/10 transition-all font-body text-[#2b1f47] placeholder-gray-400" placeholder="Jan Kowalski">
+						</div>
+						
+						<div class="form-group grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div>
+								<label for="email" class="block text-sm font-semibold text-[#2b1f47] mb-2 uppercase tracking-wide">Email</label>
+								<input type="email" id="email" class="w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#7b5aff] focus:ring-4 focus:ring-[#7b5aff]/10 transition-all font-body text-[#2b1f47] placeholder-gray-400" placeholder="jan@example.com">
+							</div>
+							<div>
+								<label for="phone" class="block text-sm font-semibold text-[#2b1f47] mb-2 uppercase tracking-wide">Telefon (Opcjonalnie)</label>
+								<input type="tel" id="phone" class="w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#7b5aff] focus:ring-4 focus:ring-[#7b5aff]/10 transition-all font-body text-[#2b1f47] placeholder-gray-400" placeholder="+48 --- --- ---">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="message" class="block text-sm font-semibold text-[#2b1f47] mb-2 uppercase tracking-wide">Wiadomość</label>
+							<textarea id="message" rows="5" class="w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#7b5aff] focus:ring-4 focus:ring-[#7b5aff]/10 transition-all font-body text-[#2b1f47] placeholder-gray-400 resize-none" placeholder="Opisz swój projekt lub zadaj pytanie..."></textarea>
+						</div>
+						
+						<button type="button" class="mt-4 w-full bg-[#1e1e1e] hover:bg-black text-white rounded-full py-5 text-lg font-bold transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg flex justify-center items-center gap-2">
+							Wyślij wiadomość
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+						</button>
+						
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Footer />
+</Layout>
+
+<style>
+	/* Korzystamy z utility classes z Tailwind w Astro (skoro Astro na to pozwala natywnie we wbudowanym tailwindzie, założyłem taką opcję dla szybszego gridu).
+	   Jeśli wolasz Vanilla CSS, da się to przerobić, ale kod powyżej ładnie oddziela strukturę kontaktową */
+	.font-body {
+		font-family: var(--font-body);
+	}
+</style>

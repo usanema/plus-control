@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Baza Wiedzy | Plus Control Smart Home">
+	<Menu />
+	
+	<!-- 1. Hero dla Bazy Wiedzy z Wyszukiwarką -->
+	<section class="docs-hero pt-40 pb-20 px-4 bg-[#fbfbfe] text-center border-b border-gray-100">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-[#2b1f47] mb-6" style="font-family: var(--font-header); letter-spacing: -1px;">
+			W czym możemy pomóc?
+		</h1>
+		<p class="text-lg text-[#6a6a8c] mb-10 font-body max-w-2xl mx-auto">
+			Przeszukaj naszą bazę wiedzy, pobierz instrukcje obsługi sprzętu i dowiedz się jak parować nowe urządzenia Smart Home.
+		</p>
+		
+		<!-- Wyszukiwarka -->
+		<div class="search-container max-w-2xl mx-auto relative">
+			<input 
+				type="text" 
+				placeholder="Szukaj artykułów, np. 'Montaż Zaworu'" 
+				class="w-full bg-white border border-gray-200 rounded-full py-5 pl-14 pr-6 text-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-[#7b5aff]/15 focus:border-[#7b5aff] transition-all font-body text-[#2b1f47]"
+			/>
+			<svg class="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="11" cy="11" r="8"></circle>
+				<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+			</svg>
+		</div>
+	</section>
+
+	<!-- 2. Struktura Dokumentacji (Sidebar + Content) -->
+	<section class="docs-container max-w-[1440px] mx-auto px-4 md:px-8 py-16">
+		<div class="docs-layout flex flex-col lg:flex-row gap-12 lg:gap-20">
+			
+			<!-- Lewa kolumna: Nawigacja boczna (Sticky Sidebar) -->
+			<aside class="docs-sidebar w-full lg:w-72 shrink-0">
+				<div class="sidebar-inner sticky top-32">
+					
+					<nav class="space-y-8">
+						<!-- Grupa 1 -->
+						<div>
+							<h3 class="text-sm font-bold uppercase tracking-wider text-[#9999b3] mb-4">Start</h3>
+							<ul class="space-y-3 font-body">
+								<li><a href="#" class="text-[#2b1f47] font-semibold flex items-center gap-2 relative before:content-[''] before:absolute before:-left-4 before:h-full before:w-1 before:bg-[#7b5aff] before:rounded-full">Wstęp</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Pobranie aplikacji</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Pierwsze logowanie</a></li>
+							</ul>
+						</div>
+
+						<!-- Grupa 2 -->
+						<div>
+							<h3 class="text-sm font-bold uppercase tracking-wider text-[#9999b3] mb-4">Instrukcje Urządzeń</h3>
+							<ul class="space-y-3 font-body">
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Sterowniki Główne</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Zawory Wody</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Czujniki Ruchu</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Moduły przekaźnikowe</a></li>
+							</ul>
+						</div>
+						
+						<!-- Grupa 3 -->
+						<div>
+							<h3 class="text-sm font-bold uppercase tracking-wider text-[#9999b3] mb-4">Rozwiązywanie problemów</h3>
+							<ul class="space-y-3 font-body">
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Utrata połączenia WiFi</a></li>
+								<li><a href="#" class="text-[#6a6a8c] hover:text-[#2b1f47] transition-colors">Słaby sygnał MESH</a></li>
+							</ul>
+						</div>
+					</nav>
+
+				</div>
+			</aside>
+
+			<!-- Prawa kolumna: Treść główna -->
+			<main class="docs-content max-w-3xl w-full">
+				<div class="prose prose-lg prose-slate max-w-none font-body">
+					<h1 class="text-4xl font-bold text-[#2b1f47] mb-6 font-header tracking-tight">Wstęp do systemu Plus Control</h1>
+					<p class="text-xl text-[#555570] leading-relaxed mb-10">Witamy w oficjalnej dokumentacji systemu smart home Plus Control. W tym miejscu dowiesz się od czego zacząć konfigurację swojego pierwszego urządzenia i jak zarządzać domem.</p>
+					
+					<hr class="border-gray-100 my-10" />
+
+					<h2 class="text-2xl font-bold text-[#2b1f47] mb-4">Wymagania początkowe</h2>
+					<p class="text-[#555570] mb-6">Zanim rozpoczniesz fizyczny montaż sprzętu z pudełka, upewnij się, że posiadasz:</p>
+					
+					<ul class="list-disc pl-6 space-y-2 text-[#555570] mb-8 marker:text-[#7b5aff]">
+						<li>Smartfon z systemem iOS 14+ lub Android 10+</li>
+						<li>Działającą sieć WiFi w standardzie 2.4 GHz</li>
+						<li>Fizyczny dostęp do rozdzielni głównej (jeśli montujesz Sterownik DIN)</li>
+					</ul>
+
+					<!-- Alert Box -->
+					<div class="alert-box bg-[#fff8eb] border border-[#ffe0ac] rounded-2xl p-6 mb-10 flex gap-4">
+						<div class="icon text-[#f5a623] shrink-0">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+						</div>
+						<div>
+							<h4 class="font-bold text-[#b57300] mb-1">Ostrzeżenie o prądzie elektrycznym</h4>
+							<p class="text-[#cf8c13] text-sm leading-relaxed">Instalacji modułów w puszkach 230V powinien dokonywać wyłącznie wykwalifikowany elektryk z uprawnieniami SEP. Próby samodzielnego montażu bez odcięcia bezpieczników grożą utratą zdrowia lub życia.</p>
+						</div>
+					</div>
+
+					<h2 class="text-2xl font-bold text-[#2b1f47] mb-4">Kolejne kroki</h2>
+					<p class="text-[#555570] mb-6">Gdy masz już przygotowane połączenie sieciowe i aplikację przejdź do instrukcji dotyczących pobrania i logowania.</p>
+					
+					<!-- Kafelki "Zrób dalej" -->
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+						<a href="#" class="next-step-card border border-gray-200 rounded-2xl p-6 hover:border-[#7b5aff] hover:shadow-lg transition-all group">
+							<h4 class="font-bold text-[#2b1f47] mb-2 group-hover:text-[#7b5aff] transition-colors">Pobranie aplikacji →</h4>
+							<p class="text-sm text-[#6a6a8c]">Skąd ściągnąć aplikację i jak założyć konto w chmurze.</p>
+						</a>
+						<a href="#" class="next-step-card border border-gray-200 rounded-2xl p-6 hover:border-[#7b5aff] hover:shadow-lg transition-all group">
+							<h4 class="font-bold text-[#2b1f47] mb-2 group-hover:text-[#7b5aff] transition-colors">Słownik pojęć →</h4>
+							<p class="text-sm text-[#6a6a8c]">Czym różni się Z-Wave od WiFi i co to jest Mesh.</p>
+						</a>
+					</div>
+
+				</div>
+			</main>
+
+		</div>
+	</section>
+
+	<Footer />
+</Layout>
+
+<style>
+	.font-body { font-family: var(--font-body); }
+	.font-header { font-family: var(--font-header); }
+</style>
