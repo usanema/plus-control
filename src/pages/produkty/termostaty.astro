@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+const productData = {
+	title: "Termostaty Dedykowane",
+	heroImage: "/images/placeholder-valve.jpg",
+	features: [
+		{
+			title: "Przyjemne ciepło bez marnowania energii",
+			subtitle: "Climate automation",
+			description: "System sam uczy się termiki budynku i steruje grzejnikami w sposób maksymalnie ekonomiczny.",
+			badge: "Comfort 🌡",
+			imageSrc: "/images/placeholder-1.jpg",
+			listItems: [
+				"Harmonogramy czasowe 24/7",
+				"Sterowanie każdym pomieszczeniem z osobna",
+				"Reakcja na otwarte okna (wyłączanie grzania)"
+			],
+			reverse: false
+		},
+		{
+			title: "Minimalistyczny ekran dotykowy",
+			subtitle: "Premium Design",
+			description: "Oprócz opcji w telefonie, sterownik wygląda niczym tafla szkła pięknie komponując się z nowoczesną ścianą.",
+			badge: "Aesthetics 💎",
+			imageSrc: "/images/placeholder-2.jpg",
+			listItems: [],
+			reverse: true
+		},
+		{
+			title: "Oszczędności rzędu 30% rocznie",
+			subtitle: "Eco friendly",
+			description: "Integracja rekuperacji z klimatyzcją pozwala realnie uciąć rachunki i zostawić mniejszy ślad węglowy.",
+			badge: "Savings 📉",
+			imageSrc: "/images/placeholder-valve.jpg",
+			listItems: [],
+			reverse: false
+		}
+	]
+};
+---
+
+<Layout title={`${productData.title} | Plus Control Smart Home`}>
+	<Menu />
+	<ProductHero title={productData.title} imageSrc={productData.heroImage} />
+	<ProductFeatures features={productData.features} />
+	<Footer />
+</Layout>

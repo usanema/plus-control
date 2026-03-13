@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+const productData = {
+	title: "Czujnik Ruchu",
+	heroImage: "/images/placeholder-valve.jpg",
+	features: [
+		{
+			title: "Bezbłędna detekcja obecności",
+			subtitle: "Motion & Presence",
+			description: "Nasze czujniki widzą nie tylko ruch, ale również mikroruchy oddychającego człowieka, bez niepotrzebnych fałszywych alarmów od zwierząt.",
+			badge: "Precision 🎯",
+			imageSrc: "/images/placeholder-1.jpg",
+			listItems: [
+				"Zasięg wykrywania do 12 metrów",
+				"Technologia podczerwieni zmiksowana z mikrofalami",
+				"Odporność na zwierzęta domowe"
+			],
+			reverse: false
+		},
+		{
+			title: "Zarządzaj oświetleniem mądrze",
+			subtitle: "Light automation",
+			description: "Podłącz Czujnik Ruchu do włączników żeby nigdy więcej nie zapomnieć o zgaszeniu światła w łazience.",
+			badge: "Energy Saving 💡",
+			imageSrc: "/images/placeholder-2.jpg",
+			listItems: [],
+			reverse: true
+		},
+		{
+			title: "Szeroki kąt widzenia",
+			subtitle: "180 degree view",
+			description: "Obejmuje praktycznie cały pokój bez martwych stref. Zawsze wiesz co dzieje się na terenie obiektu.",
+			badge: "Coverage 📡",
+			imageSrc: "/images/placeholder-valve.jpg",
+			listItems: [],
+			reverse: false
+		}
+	]
+};
+---
+
+<Layout title={`${productData.title} | Plus Control Smart Home`}>
+	<Menu />
+	<ProductHero title={productData.title} imageSrc={productData.heroImage} />
+	<ProductFeatures features={productData.features} />
+	<Footer />
+</Layout>

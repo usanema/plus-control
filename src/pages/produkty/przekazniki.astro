@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+const productData = {
+	title: "Przekaźniki Smart",
+	heroImage: "/images/placeholder-valve.jpg",
+	features: [
+		{
+			title: "Zmień starą instalację w Smart Home",
+			subtitle: "Retrofit capabilities",
+			description: "Małe moduły przekaźnikowe chowają się prosto w puszce za włącznikiem, ożywiając klasyczne oświetlenie.",
+			badge: "Upgrade ⚡️",
+			imageSrc: "/images/placeholder-1.jpg",
+			listItems: [
+				"Miniaturowy rozmiar wpasowujący w puszkę fi60",
+				"Możliwość podłączenia każdej lampy",
+				"Sterowanie bez kucia ścian i kabli"
+			],
+			reverse: false
+		},
+		{
+			title: "Precyzyjny pomiar energii",
+			subtitle: "Power monitoring",
+			description: "Sprawdź, które urządzenie w Twoim domu pożera najwięcej prądu i odłączaj je w porach szczytowych.",
+			badge: "Analytics 📊",
+			imageSrc: "/images/placeholder-2.jpg",
+			listItems: [],
+			reverse: true
+		},
+		{
+			title: "Niezniszczalna komunikacja",
+			subtitle: "Mesh network",
+			description: "Urządzenia łączą się ze sobą powielając sygnał, co wyklucza zasięgowe białe plamy nawet w ogromnym domu.",
+			badge: "Reliability 📡",
+			imageSrc: "/images/placeholder-valve.jpg",
+			listItems: [],
+			reverse: false
+		}
+	]
+};
+---
+
+<Layout title={`${productData.title} | Plus Control Smart Home`}>
+	<Menu />
+	<ProductHero title={productData.title} imageSrc={productData.heroImage} />
+	<ProductFeatures features={productData.features} />
+	<Footer />
+</Layout>

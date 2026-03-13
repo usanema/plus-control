@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+const productData = {
+	title: "Czujnik Zalania",
+	heroImage: "/images/placeholder-valve.jpg",
+	features: [
+		{
+			title: "Natychmiastowa reakcja na nieszczelności",
+			subtitle: "Water leak detection",
+			description: "Czujnik błyskawicznie wykrywa najmniejsze ślady wody, automatycznie powiadamiając system o zagrożeniu i zamykając główny zawór.",
+			badge: "Safety 💧",
+			imageSrc: "/images/placeholder-1.jpg",
+			listItems: [
+				"Powiadomienia PUSH w ułamku sekundy",
+				"Złocone sondy wykrywające wilgoć",
+				"Zasilanie na baterię do 5 lat"
+			],
+			reverse: false
+		},
+		{
+			title: "Zintegrowany z całym inteligentnym domem",
+			subtitle: "Smart Home Integration",
+			description: "Nasz sprzęt komunikuje się bezprzewodowo. Gdy tylko woda znajdzie się na podłodze, przekaźnik wyłączy prąd w pralce i odetnie wodę.",
+			badge: "Automation ⚡️",
+			imageSrc: "/images/placeholder-2.jpg",
+			listItems: [],
+			reverse: true
+		},
+		{
+			title: "Kompaktowy design",
+			subtitle: "Invisible protection",
+			description: "Zaprojektowany tak, by wsunąć się pod zmywarkę lub pralkę, nie psując estetyki żadnego wnętrza.",
+			badge: "Design ✨",
+			imageSrc: "/images/placeholder-valve.jpg",
+			listItems: [],
+			reverse: false
+		}
+	]
+};
+---
+
+<Layout title={`${productData.title} | Plus Control Smart Home`}>
+	<Menu />
+	<ProductHero title={productData.title} imageSrc={productData.heroImage} />
+	<ProductFeatures features={productData.features} />
+	<Footer />
+</Layout>
