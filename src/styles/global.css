@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:wght@400;700&family=Space+Mono&display=swap');
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-main: #F8F9FA;
+  --surface-white: #FFFFFF;
+  --text-main: #2B2D42;
+  --accent-blue: #7B88FF;
+  --accent-red: #EE1C25;
+  --dot-color: #D1D1D1;
+  
+  --font-header: 'Manrope', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-header);
+  font-weight: 700;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}

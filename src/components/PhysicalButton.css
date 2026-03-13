@@ -1,0 +1,58 @@
+.physical-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline-offset: 4px;
+  transition: filter 250ms;
+  user-select: none;
+  touch-action: manipulation;
+  width: fit-content;
+}
+
+.btn-top {
+  display: block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: var(--font-header);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transform: translateY(-4px);
+  transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
+}
+
+/* Primary (Dark Gray) */
+.physical-button.primary {
+  background: #1a1b28; /* Bottom layer */
+  border-radius: 8px;
+}
+.physical-button.primary .btn-top {
+  background: #2B2D42;
+  color: white;
+}
+
+/* Accent (Blue) */
+.physical-button.accent {
+  background: #5d67c5; /* Bottom layer */
+  border-radius: 8px;
+}
+.physical-button.accent .btn-top {
+  background: #7B88FF;
+  color: white;
+}
+
+/* Hover/Active states */
+.physical-button:hover .btn-top {
+  transform: translateY(-6px);
+  transition: transform 250ms cubic-bezier(.3, .7, .4, 1.5);
+}
+
+.physical-button:active .btn-top {
+  transform: translateY(-2px);
+  transition: transform 34ms;
+}
+
+.physical-button:focus:not(:focus-visible) {
+  outline: none;
+}

@@ -1,0 +1,48 @@
+#Menu
+@doc/menu
+#Hero section
+Po otwarciu strony internetowej jest umieszczony na środku duży napis:
+Algorytm Codzienności ( w kolorze akcentu )
+Zarządzaj domem z każdego miejsca
+prosto, tanio, intuicyjnie.
+Pod tym będzą dwa przyciski : Zacznij Budować oraz Kontakt 
+Przyski mają mieć charakter przycisków fizycznych. Po kliknieciu mają mieć efekt wciśnięcia.
+#Design
+chciałbym aby strona internetowa oparta była o canvas/framed layout. 
+Czyli żeby obły “canvas” był osadzony na tle. Canvas ma być kropkowany ( szare kropki ) i w kolorze #F8F9FA.
+Canvas ma być obły. Menu ma być osadzone z prawej strony na canvasie. 
+Wierzchni canvas ma nawiązyć do płytki drukowanej ( plytka elektroniczna ). Ma być wykropkowana - tak jak tutaj : https://www.crezco.com/
+WAŻNE ! Strona ma mieć charakter inżynieryjny, czysty z nastawieniem na funkcjonalność na klienta. 
+Nie chcę aby strona wyglądała jak typowa strona internetowa. 
+
+#Font
+
+H1 & H2 (Nagłówki Główne)
+Space Grotesk (Grubość: 700)
+H3 (Tytuły Kart/Produktów)
+Space Grotesk (Grubość: 500)
+Paragraf (Zwykły Tekst)
+Roboto (Grubość: 400) – Techniczny standard.
+Podtytuł (Badge/Etykiety)
+Space Mono lub Roboto Mono (Grubość: 400, UPPERCASE) – Akcent programistyczny.
+
+#colors 
+Tło Główne
+#F8F9FA (Chłodny, jasny szary)
+Powierzchnie (Karty)
+#FFFFFF (Czysta biel)
+Tekst Główny
+#2B2D42 (Głęboki grafit)
+Akcent Główny (Błękit)
+ #7B88FF
+Akcent Ostrzegawczy (Czerwień)
+ #EE1C25
+
+
+
+
+
+
+
+
+

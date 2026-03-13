@@ -1,0 +1,32 @@
+Viewed meet-transcipt:1-483
+
+Oto podsumowanie rozmowy z transkryptu spotkania pomiędzy Pawłem Nowikiem a Krzysztofem Niemcem:
+
+### 1. Cel i charakter strony internetowej
+- **Budowanie wizerunku eksperta:** Strona ma uwiarygodnić Krzysztofa jako twórcę autorskiego sprzętu Smart Home i eksperta w swojej dziedzinie. Dzięki temu klienci zyskają bezpieczeństwo i zaufanie, w przeciwieństwie do kupowania "gotowców z Chin" od niesprawdzonych sprzedawców.
+- **Grupa docelowa:** Zarówno klienci B2B (np. deweloperzy), jak i biznesowi/indywidualni (B2C – m.in. lekarze, prawnicy). Strona ma podkreślać "niski próg wejścia", pokazując, że system jest niezwykle prosty w instalacji (np. "3 proste kroki: dostajesz moduł, ściągasz apkę, używasz").
+- **Technologia pod spodem:** System Krzysztofa bazuje na technologii Tuya (co jest powodem do dumy i znakiem niezawodnego standardu, a nie rzeczą do ukrywania). Można się nawet pozycjonować jako "partner Tuya".
+
+### 2. Architektura i zawartość strony
+- **Strona Główna (Hero Section):** Angażująca wizualnie sekcja z pseudoanimacją przypominającą schematy (węzły, rozchodzące się wiązki/płytki PCB, moduł centralny), krótką informacją o produkcie i mocnym wezwaniem do akcji (Call to Action).
+- **Rozwiązania (Produkty):** Przejrzyste przedstawienie produktów w podziale na funkcje (oświetlenie, ogrzewanie, bezpieczeństwo, pakiety kompaktowe). Możliwy wykaz asortymentu partnerskiego (np. Ospel).
+- **Baza Wiedzy / Do pobrania (Downloads):** Miejsce na schematy elektryczne, atesty, certyfikaty higieniczne itp. Tam też miałyby trafić ewentualne pytania i odpowiedzi (FAQ).
+- **O Nas / Kontakt:** Krótka notka o Krzysztofie, jego pasji i doświadczeniu. Zamiast anonimowego formularza – bezpośredni, osobisty kontakt, który buduje zaufanie. Paweł zasugerował w przyszłości dodanie materiału wideo prezentującego zestaw.
+- **Konfigurator:** Krok drugi projektu, traktowany jako osobne narzędzie do generowania leadów (tzw. Smart Planner). Ma posiadać wyeksponowany przycisk zachęcający do stworzenia własnego systemu krok po kroku.
+
+### 3. Design i strona wizualna
+- **Stylistyka i czcionki:** Paweł chce uniknąć taniego, powtarzalnego "AI looku". Pokazał przykłady czcionek (m.in. Inter, Roboto, Outfit, Comfortaa). Odradzono czcionki typowo techniczne (np. terminalowe IBM/JetBrains), by format był przyjazny i "lekki" dla zwykłego Kowalskiego. 
+- **Kolorystyka:** Kolory ciepłego minimalizmu łączącego estetykę z nawiązaniami do PCB (np. tła w kropki, odcienie jasne z delikatnymi akcentami, np. periwinkle lub jasny błękit/granat).
+- **Kwestie SEO i języki:** Strona ma być optymalizowana pod wyszukiwarki (rozbicie na logiczne podstrony zamiast jednego długiego Landing Page). **Wymagane zrobienie wersji angielskiej**, z uwagi na to, że dużo mieszkań np. w Katowicach/Gliwicach kupują obcokrajowcy lub zagraniczne fundusze inwestycyjne. 
+
+### 4. Technologia i sprawy formalne (kwestie techniczne / prawne)
+- **Stack Technologiczny i CMS:** Paweł odrzuca tworzenie na bazie WordPressa ze względu na powolność i problemy z aktualizacjami. Proponuje Astro + framework JS (React). Baza wiedzy (downloads) mogłaby zostać ewentualnie spięta z lekkim systemem CMS (np. Strapi lub Sanity), aby sam Krzysztof mógł łatwo wgrywać nowe pliki/odpowiedzi bez ingerencji w kod.
+- **Regulaminy / RODO / Ciasteczka:** Krzysztof ma zaprzyjaźnionego IODO (inspektora ochrony danych), który przeskanuje ukończoną stronę i przygotuje potrzebne klauzule.
+- **Dalszy rozwój (Konfigurator / Aplikacja mobilna):** Głośne myślenie o tym, że konfigurator może iść w kierunku nowoczesnej aplikacji w Flutterze, co dałoby też możliwość eksportu z jednego kodu na iOS i Androida. Pojawił się też wątek wygenerowania z SDK Tuya wersji iOS, lecz Paweł sugeruje ostrożność w nieoficjalnym "reverse engineeringu".
+
+### 5. Koszty, wycena i ustalenia biznesowe
+- **Zakres I Etapu:** Stworzenie głównej strony wizytówki z wymienionymi sekcjami. Konfigurator to osobny, późniejszy etap projektu.
+- **Kwota:** Paweł na starcie rzucił widełki 2500 - 4500 zł netto. Krzysztof zaproponował złoty środek, na co Paweł przystał: **Ustalono kwotę ok. 3500 zł netto za stronę internetową.**
+- **Plan płatności:** Stosunek płatności wyniesie **40/60** (40% przedpłaty po rozpoczęciu / 60% po oddaniu zlecenia).
+- **Następny krok (Action Item):** Potwierdzenie zamówienia: Krzysztof ma wysłać zgłoszenie z jednym/dwoma zdaniami akceptacji na maila Pawła: `kathsolution.e@gmail.com` lub `kathsolution@gmail.com`.
+- Paweł ma za kilka dni (orientacyjnie ok. poniedziałku) pokazać pierwszą, solidną koncepcję wizualną.

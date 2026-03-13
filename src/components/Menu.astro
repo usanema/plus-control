@@ -1,0 +1,88 @@
+---
+const menuItems = [
+	{ label: 'strona główna', href: '/' },
+	{ label: 'rozwiazania', href: '/rozwiazania' },
+	{ label: 'produkty', href: '/produkty' },
+	{ label: 'case studies', href: '/case-studies' },
+	{ label: 'baza wiedzy', href: '/baza-wiedzy' },
+	{ label: 'o nas', href: '/o-nas' },
+	{ label: 'kontakt', href: '/kontakt' },
+];
+---
+
+<nav class="side-menu">
+	{
+		menuItems.map((item, index) => (
+			<li class="menu-item" style={`animation-delay: ${0.8 + index * 0.15}s`}>
+				<a href={item.href}>{item.label}</a>
+			</li>
+		))
+	}
+	</ul>
+	</nav>
+
+	<style>
+	.menu-item {
+	opacity: 0;
+	filter: blur(8px);
+	transform: translateX(10px);
+	animation: menuFocus 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	@keyframes menuFocus {
+	to {
+		opacity: 0.6;
+		filter: blur(0);
+		transform: translateX(0);
+	}
+	}
+	...	.side-menu {
+		position: absolute;
+		right: 3rem;
+		top: 3rem;
+		z-index: 10;
+	}
+
+	ul {
+		list-style: none;
+		display: flex;
+		flex-direction: row;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	a {
+		text-decoration: none;
+		color: var(--text-main);
+		font-family: var(--font-body);
+		font-size: 0.85rem;
+		letter-spacing: 0.5px;
+		opacity: 0.6;
+		transition: all 0.3s ease;
+		display: inline-block;
+		text-transform: lowercase;
+	}
+
+	a:hover {
+		opacity: 1;
+		transform: translateY(-2px);
+		color: var(--accent-blue);
+	}
+
+	@media (max-width: 1024px) {
+		.side-menu {
+			position: relative;
+			right: auto;
+			top: auto;
+			padding: 2rem 0 0 0;
+			width: 100%;
+			display: flex;
+			justify-content: center;
+		}
+		ul {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 1rem;
+		}
+	}
+</style>
