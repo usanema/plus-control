@@ -11,3 +11,5 @@ Zawiera :
 Menu ma być proste. małymi literami. 
 Po najechaniu ma mieć jakąś animacje. 
 
+Menu ma takze byc w osobny canvasie. W tym samym stylu co canvas hero section. Canvas menu ma byc oddzielony od hero section. Ma miec te sama szerokosc.
+

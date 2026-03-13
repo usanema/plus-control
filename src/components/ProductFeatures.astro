@@ -1,0 +1,345 @@
+---
+// ProductFeatures.astro
+// Komponent renderujący naprzemienny układ Z-Pattern (Feature z lewej, obraz z prawej i odwrotnie)
+
+export interface FeatureBlock {
+	title: string;
+	subtitle: string;
+	description: string;
+	imageSrc: string;
+	badge?: string;
+	listItems?: string[];
+	reverse?: boolean; // Czy obraz ma być po lewej stronie
+}
+
+interface Props {
+	features: FeatureBlock[];
+}
+
+const { features } = Astro.props;
+---
+
+<div class="product-features-container">
+	{
+		features.map((feature, index) => (
+			<section class={`feature-section ${feature.reverse ? 'reverse-layout' : ''}`}>
+				
+				<!-- Kolumna z treścią -->
+				<div class="content-col">
+					{feature.badge && (
+						<div class="feature-badge">
+							<span>{feature.badge}</span>
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
+						</div>
+					)}
+					
+					<h3 class="feature-subtitle">{feature.subtitle}</h3>
+					<h2 class="feature-title">{feature.title}</h2>
+					<p class="feature-desc">{feature.description}</p>
+					
+					{feature.listItems && feature.listItems.length > 0 && (
+						<div class="feature-list">
+							{feature.listItems.map((item, i) => (
+								<div class="list-item">
+									<div class="item-icon">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+									</div>
+									<span class="item-text">{item}</span>
+									<span class="item-number">0{i + 1}</span>
+								</div>
+							))}
+						</div>
+					)}
+				</div>
+
+				<!-- Kolumna ze zdjęciem -->
+				<div class="image-col">
+					<div class="image-wrapper reveal-mask">
+						<!-- Jeśli placeholder, rysujemy stylizowany szary blok -->
+						{feature.imageSrc.includes('placeholder') ? (
+							<div class="placeholder-image">
+								<div class="placeholder-graphic">
+									<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+								</div>
+							</div>
+						) : (
+							<img src={feature.imageSrc} alt={feature.title} class="feature-image" />
+						)}
+					</div>
+				</div>
+
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.product-features-container {
+		width: 100%;
+		max-width: 1440px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 6rem; /* Duży odstęp między sekcjami w pionie */
+		padding: 4rem 2rem;
+		position: relative;
+		background-color: var(--bg-page);
+	}
+
+	.feature-section {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: center;
+		width: 100%;
+	}
+
+	/* Klasa odwracająca układ (Zdjęcie z lewej, tekst z prawej) */
+	.feature-section.reverse-layout {
+		/* W CSS grid najprościej przeorganizować kolejność za pomocą order */
+	}
+
+	.feature-section.reverse-layout .content-col {
+		order: 2;
+	}
+
+	.feature-section.reverse-layout .image-col {
+		order: 1;
+	}
+
+	/* Kolumna z Treścią */
+	.content-col {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 500px;
+		margin: 0 auto;
+	}
+
+	.feature-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: rgba(123, 136, 255, 0.1);
+		color: var(--accent-blue);
+		padding: 0.4rem 1rem;
+		border-radius: 8px;
+		font-family: var(--font-body);
+		font-weight: 600;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		margin-bottom: 1.5rem;
+	}
+
+	.feature-subtitle {
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		color: rgba(255,255,255,0.6);
+		margin-bottom: 0.5rem;
+		font-weight: 400;
+	}
+
+	.feature-title {
+		font-family: var(--font-header);
+		font-size: clamp(2.5rem, 4vw, 3.5rem);
+		color: var(--text-main);
+		line-height: 1.1;
+		margin-bottom: 2rem;
+		letter-spacing: -1px;
+	}
+
+	.feature-desc {
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		color: rgba(255,255,255,0.7);
+		line-height: 1.6;
+		margin-bottom: 2.5rem;
+	}
+
+	/* Stylizowana lista jak we wzorcu Electro */
+	.feature-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+		width: 100%;
+	}
+
+	.list-item {
+		display: flex;
+		align-items: center;
+		background: var(--bg-main); /* Ciemno-białe / Szklane tło bloku */
+		border: 1px solid rgba(255,255,255,0.05);
+		border-radius: 12px;
+		padding: 1rem 1.5rem;
+		transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+		cursor: default;
+	}
+
+	.list-item:hover {
+		transform: translateX(10px);
+		background: rgba(255,255,255,0.03);
+		border-color: rgba(255,255,255,0.1);
+	}
+
+	.item-icon {
+		width: 32px;
+		height: 32px;
+		border-radius: 8px;
+		background: rgba(123, 136, 255, 0.1);
+		color: var(--accent-blue);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-right: 1.2rem;
+	}
+
+	.item-text {
+		flex: 1;
+		font-family: var(--font-body);
+		font-weight: 500;
+		color: var(--text-main);
+	}
+
+	.item-number {
+		font-family: var(--font-mono);
+		color: rgba(255,255,255,0.3);
+		font-weight: 600;
+	}
+
+	/* Kolumna z Obrazkiem */
+	.image-col {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.image-wrapper {
+		width: 100%;
+		height: 600px;
+		border-radius: 24px;
+		overflow: hidden;
+		box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+		border: 1px solid rgba(255,255,255,0.03);
+		position: relative;
+	}
+
+	.feature-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.image-wrapper:hover .feature-image {
+		transform: scale(1.05);
+	}
+
+	.placeholder-image {
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(145deg, var(--bg-main), #111);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.placeholder-graphic {
+		width: 120px;
+		height: 120px;
+		border-radius: 50%;
+		background: rgba(255,255,255,0.02);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+	}
+
+	@media (max-width: 1024px) {
+		.feature-section {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+
+		/* Na małych ekranach obrazek zawsze ląduje na dole (lub górze), resetujemy reverse layout */
+		.feature-section.reverse-layout .content-col {
+			order: 1;
+		}
+
+		.feature-section.reverse-layout .image-col {
+			order: 2;
+		}
+
+		.image-wrapper {
+			height: 400px;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const sections = document.querySelectorAll('.feature-section');
+
+		sections.forEach((section) => {
+			const content = section.querySelector('.content-col');
+			const imageLayer = section.querySelector('.image-col');
+
+			// Fade up dla tekstu z listy (Stagger)
+			const listItems = section.querySelectorAll('.list-item');
+			
+			gsap.fromTo(content, 
+				{ y: 50, opacity: 0 },
+				{
+					y: 0,
+					opacity: 1,
+					duration: 1,
+					ease: "power3.out",
+					scrollTrigger: {
+						trigger: section,
+						start: "top 75%",
+					}
+				}
+			);
+
+			if (listItems.length > 0) {
+				gsap.fromTo(listItems,
+					{ x: -30, opacity: 0 },
+					{
+						x: 0,
+						opacity: 1,
+						stagger: 0.1,
+						duration: 0.8,
+						ease: "power2.out",
+						scrollTrigger: {
+							trigger: section,
+							start: "top 60%",
+						}
+					}
+				);
+			}
+
+			// Subtelny Reveal z dołu dla obrazu
+			gsap.fromTo(imageLayer,
+				{ y: 80, scale: 0.95, opacity: 0 },
+				{
+					y: 0,
+					scale: 1,
+					opacity: 1,
+					duration: 1.2,
+					ease: "power4.out",
+					scrollTrigger: {
+						trigger: section,
+						start: "top 80%",
+					}
+				}
+			);
+		});
+	});
+</script>

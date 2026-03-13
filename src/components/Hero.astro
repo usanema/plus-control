@@ -8,35 +8,42 @@ const letters = word.split("");
 const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 ---
 
-<section class="hero">
-	<div class="content">
-		<h1 class="title">
-			<span class="sorting-container">
-				{letters.map((char, i) => (
-					<span class="char" style={`--index: ${i}; --init: ${shuffle[i]};`}>
-						{char}
-					</span>
-				))}
-				<div class="sorting-line"></div>
-			</span>
-			<span class="accent-gradient">Codzienności</span>
-		</h1>
-		<p class="subtitle animate-focus" style="animation-delay: 1.5s;">
-			Zarządzaj domem z każdego miejsca<br />
-			<span class="highlight">prosto, tanio, intuicyjnie.</span>
-		</p>
-		<div class="cta-group animate-focus" style="animation-delay: 1.8s;">
-			<PhysicalButton client:load variant="accent">
-				Zacznij Budować
-			</PhysicalButton>
-			<PhysicalButton client:load variant="primary">
-				Kontakt
-			</PhysicalButton>
+<div class="canvas-frame hero-canvas">
+	<section class="hero">
+		<div class="content">
+			<h1 class="title">
+				<span class="sorting-container">
+					{letters.map((char, i) => (
+						<span class="char" style={`--index: ${i}; --init: ${shuffle[i]};`}>
+							{char}
+						</span>
+					))}
+					<div class="sorting-line"></div>
+				</span>
+				<span class="accent-gradient">Codzienności</span>
+			</h1>
+			<p class="subtitle animate-focus" style="animation-delay: 1.2s;">
+				Zarządzaj domem z każdego miejsca<br />
+				<span class="highlight">prosto, tanio, intuicyjnie.</span>
+			</p>
+			<div class="cta-group animate-focus" style="animation-delay: 1.5s;">
+				<PhysicalButton client:load variant="accent">
+					Zacznij Budować
+				</PhysicalButton>
+				<PhysicalButton client:load variant="primary">
+					Kontakt
+				</PhysicalButton>
+			</div>
 		</div>
-	</div>
-</section>
+	</section>
+</div>
 
 <style>
+	.hero-canvas {
+		min-height: 80vh;
+		flex: 1;
+	}
+
 	.animate-focus {
 		opacity: 0;
 		filter: blur(20px);
@@ -57,10 +64,9 @@ const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		flex: 1;
+		height: 100%;
 		padding: 4rem;
 		text-align: center;
-		min-height: 100%;
 		position: relative;
 	}
 
@@ -84,7 +90,7 @@ const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 		margin-bottom: 0;
 		white-space: nowrap;
 		display: flex;
-		gap: 1rem; /* Standard gap between words */
+		gap: 1rem;
 		align-items: center;
 	}
 
@@ -97,7 +103,6 @@ const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 	.char {
 		display: inline-block;
 		position: relative;
-		/* Natural spacing - no fixed width */
 		transform: translateX(calc((var(--init) - var(--index)) * 15px));
 		opacity: 0;
 		filter: blur(8px);
@@ -137,7 +142,7 @@ const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 
 	/* --- Codzienności Gradient --- */
 	.accent-gradient {
-		color: var(--accent-blue);
+		color: transparent;
 		background: linear-gradient(
 			90deg, 
 			#7B88FF 0%, 
@@ -151,7 +156,6 @@ const shuffle = [3, 5, 0, 7, 1, 6, 2, 4];
 		background-clip: text;
 		display: inline-block;
 		cursor: default;
-		/* Two animations: focus reveal first, then the permanent flow */
 		animation: 
 			focusEntrance 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards,
 			gradientFlow 12s linear 3s infinite;

@@ -1,0 +1,341 @@
+---
+// Info.astro
+// Rozdzielone canvasy dla górnego i dolnego panelu ze statycznym tekstem i dynamicznie zanikającymi tytułami
+
+const features = [
+	{
+		title: "Sterowanie oświetleniem",
+		desc: "Sterowanie wszystkimi obwodami oświetlenia w domu. Ustawiaj sceny, reguluj jasność i twórz idealną atmosferę na każdą porę dnia.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>'
+	},
+	{
+		title: "Zakręcanie wody",
+		desc: "Centralne zakręcanie wody użytkowej jednym kliknięciem. Niezastąpione podczas wyjazdów i sytuacji awaryjnych.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a8 8 0 0 0 8-8c0-5-8-12-8-12S4 9 4 14a8 8 0 0 0 8 8z"/></svg>'
+	},
+	{
+		title: "Sterowanie gniazdami",
+		desc: "Zarządzanie wybranymi gniazdami wtyczkowymi. Odłączaj nieużywane urządzenia, zwiększaj bezpieczeństwo i oszczędzaj prąd.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M12 14v2"/></svg>'
+	},
+	{
+		title: "Sterowanie temperaturą",
+		desc: "Pomiar i precyzyjne sterowanie temperaturą w każdym pomieszczeniu. Inteligentne harmonogramy ogrzewania dostosowane do Twojego trybu życia.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>'
+	},
+	{
+		title: "Wykrywanie wycieku",
+		desc: "Natychmiastowe wykrywanie wycieku wody i automatyczne zakręcanie zaworu głównego. Chroń swój dom przed kosztownymi zalaniami.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'
+	},
+	{
+		title: "Pomiar energii",
+		desc: "Bieżący i historyczny pomiar energii elektrycznej. Analizuj zużycie, znajduj najbardziej prądożerne urządzenia i obniżaj rachunki.",
+		icon: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+	}
+];
+---
+
+<div class="info-scroll-container" id="info-section">
+	<!-- Kontener animowany/pinned -->
+	<div class="info-pinned-area">
+		<div class="info-layout">
+			
+			<!-- TOP ROW: Tytuły (Canvas 1) -->
+			<div class="top-row-canvas canvas-frame">
+				<div class="titles-wrapper">
+					{features.map((item, index) => (
+						<h3 class={`feature-title ${index === 0 ? 'active' : ''}`} data-index={index}>
+							{item.title}
+						</h3>
+					))}
+				</div>
+			</div>
+
+			<!-- BOTTOM ROW: Zawartość (Canvas 2) -->
+			<div class="bottom-row-canvas canvas-frame">
+				<div class="bottom-split">
+					<!-- Lewa: Opis -->
+					<div class="desc-col">
+						{features.map((item, index) => (
+							<div class={`feature-desc-container ${index === 0 ? 'active' : ''}`} data-index={index}>
+								<p class="feature-desc">{item.desc}</p>
+							</div>
+						))}
+					</div>
+					<!-- Prawa: Zdjęcie/Ikona -->
+					<div class="media-col">
+						{features.map((item, index) => (
+							<div class={`feature-media-container ${index === 0 ? 'active' : ''}`} data-index={index}>
+								<div class="image-placeholder">
+									<div class="icon-wrapper" set:html={item.icon} />
+									<div class="img-label">Zdjęcie grafiki: {item.title}</div>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</div>
+
+<style>
+	.info-scroll-container {
+		width: 100%;
+		height: 600vh; /* scroll length */
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.info-pinned-area {
+		width: 100%;
+		height: 100vh;
+		position: sticky;
+		top: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.info-layout {
+		width: 95vw;
+		max-width: 1440px;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	/* Górny Canvas (Zajmuje tylko część przestrzeni, mniejsza wysokość) */
+	.top-row-canvas {
+		width: 100%;
+		height: 120px;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		/* Nadpisujemy globalny gruby shadow, żeby nie robił "szarego pola" między tym a dolnym canvasem */
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02) !important;
+	}
+
+	.titles-wrapper {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	.feature-title {
+		font-family: var(--font-header);
+		font-size: 2.2rem;
+		font-weight: 700;
+		color: var(--accent-blue);
+		position: absolute;
+		top: 50%;
+		left: 4rem; /* Wyrównanie do lewej (4rem to ten sam padding co w bottom-row-canvas) */
+		transform: translate(0, 50%);
+		opacity: 0;
+		visibility: hidden;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease, visibility 0.6s;
+		white-space: nowrap;
+		margin: 0;
+	}
+
+	.feature-title.active {
+		transform: translate(0, -50%); /* Podjeżdża na środek osi Y */
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.feature-title.previous {
+		transform: translate(0, -150%); /* Ucieka w górę */
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	/* Dolny Canvas (Większy, dynamiczna zawartość) */
+	.bottom-row-canvas {
+		width: 100%;
+		height: 500px;
+		padding: 3rem 4rem;
+		/* Nadpisujemy globalny gruby shadow z Layout.astro */
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02) !important;
+	}
+
+	.bottom-split {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		width: 100%;
+		height: 100%;
+		position: relative;
+	}
+
+	.desc-col, .media-col {
+		position: relative;
+		height: 100%;
+	}
+
+	.feature-desc-container, .feature-media-container {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 100%;
+		transform: translateY(-40%);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+					transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+					visibility 0.6s;
+	}
+
+	.feature-media-container {
+		height: 100%;
+		transform: translateY(-50%) translateY(20px);
+	}
+
+	.feature-desc-container.active {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(-50%);
+	}
+
+	.feature-media-container.active {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(-50%);
+	}
+
+	.feature-desc-container.previous {
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-60%);
+	}
+	.feature-media-container.previous {
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-50%) translateY(-20px);
+	}
+
+
+	.feature-desc {
+		font-family: var(--font-body);
+		font-size: 1.6rem;
+		line-height: 1.6;
+		color: var(--text-main); /* Deep Graphit */
+		max-width: 500px;
+	}
+
+	/* Media specific */
+	.image-placeholder {
+		width: 100%;
+		height: 100%;
+		background: rgba(255, 255, 255, 0.6);
+		backdrop-filter: blur(12px);
+		border: 1px solid rgba(255, 255, 255, 0.9);
+		border-radius: 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.02);
+	}
+
+	.icon-wrapper {
+		color: var(--accent-blue);
+	}
+
+	.img-label {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: rgba(43, 45, 66, 0.5);
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+
+	@media (max-width: 1024px) {
+		.info-pinned-area {
+			height: auto;
+			min-height: 100vh;
+			position: relative; /* remove sticky on very small screens or keep it depending on height */
+		}
+		.bottom-row-canvas {
+			height: auto;
+			min-height: 600px;
+			padding: 2rem;
+		}
+		.bottom-split {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+		.feature-desc-container {
+			top: 0;
+			transform: translateY(20px);
+		}
+		.feature-desc-container.active {
+			transform: translateY(0);
+		}
+		.feature-media-container {
+			top: auto;
+			bottom: 0;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const container = document.querySelector('.info-scroll-container') as HTMLElement;
+		const titles = document.querySelectorAll('.feature-title');
+		const descContainers = document.querySelectorAll('.feature-desc-container');
+		const mediaContainers = document.querySelectorAll('.feature-media-container');
+		const totalItems = titles.length;
+
+		if (!container || totalItems === 0) return;
+
+		let currentIndex = -1;
+
+		function updateActiveState(index: number) {
+			if (index === currentIndex || index < 0 || index >= totalItems) return;
+			currentIndex = index;
+
+			titles.forEach((el, i) => {
+				el.classList.toggle('active', i === index);
+				el.classList.toggle('previous', i < index);
+				/* lack of active/previous implies "next" state for the CSS rules */
+			});
+			descContainers.forEach((el, i) => {
+				el.classList.toggle('active', i === index);
+				el.classList.toggle('previous', i < index);
+			});
+			mediaContainers.forEach((el, i) => {
+				el.classList.toggle('active', i === index);
+				el.classList.toggle('previous', i < index);
+			});
+		}
+
+		ScrollTrigger.create({
+			trigger: container,
+			start: "top top", 
+			end: "bottom bottom", 
+			scrub: true,
+			onUpdate: (self) => {
+				let progress = self.progress;
+				let index = Math.floor(progress * totalItems * 0.999);
+				updateActiveState(index);
+			}
+		});
+		
+		updateActiveState(0);
+	});
+</script>

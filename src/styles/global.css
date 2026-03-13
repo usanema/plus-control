@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@100..900&family=Roboto:wght@400;700&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap');
 
 :root {
   --bg-page: #FFFFFF;
@@ -9,7 +9,7 @@
   --accent-red: #EE1C25;
   --dot-color: #D1D1D1;
   
-  --font-header: 'Exo 2', sans-serif;
+  --font-header: 'Space Grotesk', sans-serif;
   --font-body: 'Roboto', sans-serif;
   --font-mono: 'Space Mono', monospace;
 }

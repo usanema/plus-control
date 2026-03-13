@@ -1,0 +1,180 @@
+---
+interface Props {
+	title: string;
+	imageSrc?: string;
+}
+
+const { title, imageSrc = "/images/placeholder.jpg" } = Astro.props;
+---
+
+<div class="canvas-frame product-hero-canvas">
+	<div class="grid-background"></div>
+	
+	<div class="product-hero-content">
+		<!-- Ogromny, drukowany tytuł strony hero -->
+		<h1 class="product-title split-text">{title}</h1>
+		
+		<!-- Wycentrowane wielkie zdjęcie produktu z GSAP parallax -->
+		<div class="product-image-wrapper">
+			<div class="glow-backdrop"></div>
+			<!-- placeholder graficzny (przyda się jeśli nie podano imageSrc obrazka z transparentnym tłem) -->
+			<!-- Zamiast realnego obrazka, uzyjemy stylowanego div'a jako placeholder / mockup renderu -->
+			{imageSrc === "/images/placeholder.jpg" ? (
+				<div class="mockup-render parallax-element">
+					<div class="mockup-inner"></div>
+				</div>
+			) : (
+				<img src={imageSrc} alt={title} class="product-render parallax-element" />
+			)}
+		</div>
+	</div>
+</div>
+
+<style>
+	.product-hero-canvas {
+		min-height: 90vh; /* Zapelnienie prawie calego okna, ale daje hint do scrolla */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		overflow: hidden;
+		background-color: var(--bg-main);
+	}
+
+	.grid-background {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-image: 
+			linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+		background-size: 50px 50px;
+		opacity: 0.5;
+		z-index: 0;
+		mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+		-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+	}
+
+	.product-hero-content {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-top: 5rem;
+	}
+
+	.product-title {
+		font-family: var(--font-header);
+		font-size: clamp(4rem, 8vw, 8rem);
+		color: var(--text-main);
+		text-transform: uppercase;
+		font-weight: 800;
+		letter-spacing: -2px;
+		line-height: 1;
+		text-align: center;
+		margin: 0;
+		white-space: nowrap;
+		position: relative;
+		z-index: 10;
+		mix-blend-mode: overlay; /* Tekst fajnie sie wymiesza z obrazkiem, jesli obrazek go przykryje */
+	}
+
+	.product-image-wrapper {
+		position: relative;
+		margin-top: -8%; /* Zdjęcie wchodzi pod tekst, zachowując zbitą formę Hero */
+		width: 100%;
+		max-width: 800px;
+		display: flex;
+		justify-content: center;
+		z-index: 5;
+	}
+
+	.glow-backdrop {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 80%;
+		height: 80%;
+		background: radial-gradient(circle, var(--accent-blue) 0%, rgba(0,0,0,0) 80%);
+		filter: blur(80px);
+		opacity: 0.15;
+		border-radius: 50%;
+		z-index: 0;
+	}
+
+	.parallax-element {
+		position: relative;
+		z-index: 2;
+		filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.4));
+		width: 100%;
+		height: auto;
+		transform: translateY(50px); /* Stan poczatkowy przed wejsciem gsap */
+		opacity: 0;
+	}
+
+	/* Placeholder stylizowanego sprzetu */
+	.mockup-render {
+		width: 400px;
+		height: 400px;
+		background: linear-gradient(145deg, #1f2133, #161824);
+		border-radius: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: 
+			inset 2px 2px 5px rgba(255, 255, 255, 0.05),
+			inset -5px -5px 15px rgba(0, 0, 0, 0.4),
+			0 20px 40px rgba(0, 0, 0, 0.5);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.mockup-inner {
+		width: 60%;
+		height: 60%;
+		border-radius: 50%;
+		background: radial-gradient(circle at 30% 30%, #4a5482, #1f2133);
+		box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+		border: 2px solid rgba(0,0,0,0.4);
+	}
+</style>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	document.addEventListener('DOMContentLoaded', () => {
+		// Animacja Tytulu
+		gsap.fromTo('.product-title', 
+			{ y: 100, opacity: 0, scale: 0.95 }, 
+			{ y: 0, opacity: 1, scale: 1, duration: 1.2, delay: 0.2, ease: "power4.out" }
+		);
+
+		// GSAP Parallax dla Renderu (wchodzi z dołu)
+		const renderEl = document.querySelector('.parallax-element');
+		if(renderEl) {
+			gsap.fromTo(renderEl,
+				{ y: 150, opacity: 0 },
+				{ y: 0, opacity: 1, duration: 1.5, delay: 0.4, ease: "power3.out" }
+			);
+
+			// Parallax scroll movement
+			gsap.to(renderEl, {
+				y: -100,
+				ease: "none",
+				scrollTrigger: {
+					trigger: ".product-hero-canvas",
+					start: "top top",
+					end: "bottom top",
+					scrub: true
+				}
+			});
+		}
+	});
+</script>
